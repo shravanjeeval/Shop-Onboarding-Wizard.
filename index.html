@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Onboarding Wizard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        
+        .wizard-step {
+            display: none;
+        }
+        .wizard-step.active {
+            display: block;
+        }
+        .theme-card {
+            border: 2px solid transparent;
+            transition: 0.9s;
+            cursor: pointer;
+        }
+        .col-md-4{
+        padding: 3px;
+        }
+        .theme-card.selected {
+            border-color: turquoise;
+            box-shadow: 0 0 10px rgba(64, 224, 208, 0.5);
+        }
+        .scrollable-section {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: white;
+        }
+        .btn-turquoise {
+            background-color: turquoise;
+            color: white;
+        }
+        .btn-turquoise:hover {
+            background-color: #00b3b3;
+            color: white;
+        }
+        .col-md-4:hover{
+        background-color:#00b3b3 ;
+        margin-top: 7px;
+        box-shadow: 3px 3px 10px black; 
+        }
+        
+        .card-title::first-letter {
+        
+        font-size: 30px;
+	
+}
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <h2 class="mb-4 text-center">Shop Onboarding Wizard</h2>
+
+    <!-- Step 1 -->
+    <div class="wizard-step active" id="step1">
+        <h4>Apply a theme</h4>
+        <div class="row g-3 mt-3">
+            <div class="col-md-4">
+                <div class="card theme-card" data-theme="bags">
+                    <img src="https://cdn.dribbble.com/userupload/3811861/file/original-4c0f8d999e33d5c13d79a1b236b8fc68.png?resize=1600x1200" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Bags theme <small class="text-muted">(recommended)</small></h5>
+                        <button class="btn btn-outline-primary w-100">Apply</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card theme-card" data-theme="flex">
+                    <img src="https://c8.alamy.com/comp/2FM0G8Y/shopping-cart-campaign-for-web-website-home-homepage-landing-landingpage-banner-template-flyer-with-flat-cartoon-style-vector-design-illustration-2FM0G8Y.jpg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Flex theme</h5>
+                        <button class="btn btn-outline-primary w-100">Apply</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card theme-card" data-theme="chic">
+                    <img src="https://alvarotrigo.com/blog/assets/imgs/2022-07-16/shopping-center-website-design-capitua-mall-dribbble.jpeg" class="card-img-top">
+                    <div class="card-body">
+                        <h5 class="card-title">Chic theme</h5>
+                        <button class="btn btn-outline-primary w-100">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-end mt-3">
+            <button class="btn btn-turquoise" id="next1">Next</button>
+        </div>
+    </div>
+
+  <!-- Step 2 -->
+<div class="wizard-step" id="step2">
+    <h4>Let's add a type, Category and Sub-category</h4>
+    <div class="row mt-3">
+        <div class="col-md-6">
+
+            <!-- Product Type -->
+            <select id="productType" class="form-control mb-3">
+                <option value="">Select product type</option>
+                <option value="books">Books</option>
+                <option value="electronics">Electronics</option>
+                <option value="clothing">Clothing</option>
+            </select>
+
+            <!-- Category -->
+            <select id="category" class="form-control mb-3" disabled>
+                <option value="">Select category</option>
+            </select>
+
+            <!-- Sub-category -->
+            <select id="subCategory" class="form-control mb-3" disabled>
+                <option value="">Select sub-category</option>
+            </select>
+
+        </div>
+        <div class="col-md-6">
+            <img src="https://via.placeholder.com/300x200?text=Flowchart" class="img-fluid">
+        </div>
+    </div>
+    <div class="d-flex justify-content-between mt-3">
+        <button class="btn btn-secondary" id="back2">Back</button>
+        <button class="btn btn-turquoise" id="next2">Next</button>
+    </div>
+</div>
+
+<!-- Step 3 -->
+<div class="wizard-step" id="step3">
+    <h4>Let's add your first product</h4>
+    <div class="scrollable-section">
+
+        <h5>Basic Details</h5>
+        <input type="text" id="productName" class="form-control mb-3" placeholder="Product name e.g. anatomy book">
+        <textarea id="productDesc" class="form-control mb-3" placeholder="Product description"></textarea>
+        <input type="file" class="form-control mb-3">
+
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="skuCheck" checked>
+            <label class="form-check-label" for="skuCheck">This product has an SKU code</label>
+        </div>
+        <input type="text" id="skuCode" class="form-control mb-3" placeholder="e.g. PROD0001">
+
+        <hr>
+        <h5>Pricing Details</h5>
+        <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="gstCheck">
+            <label class="form-check-label" for="gstCheck">Price inclusive of GST</label>
+        </div>
+        <div class="row g-3 mt-2">
+            <div class="col-md-6"><input type="number" id="netPrice" class="form-control" placeholder="Net price"></div>
+            <div class="col-md-6"><input type="number" id="listPrice" class="form-control" placeholder="List price"></div>
+            <div class="col-md-6"><input type="number" id="discount" class="form-control" placeholder="Discount percentage"></div>
+            <div class="col-md-6"><input type="number" id="gstRate" class="form-control" placeholder="GST rate"></div>
+            <div class="col-md-6"><input type="number" id="shipping" class="form-control" placeholder="Shipping charges"></div>
+            <div class="col-md-6"><input type="number" id="stock" class="form-control" placeholder="Stock level"></div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3">
+        <button class="btn btn-secondary" id="back3">Back</button>
+        <button class="btn btn-success" id="finishBtn">Finish</button>
+    </div>
+</div>
+
+<!-- Order Complete Modal -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content p-4">
+            <h3 class="text-success">Order Completed ✅</h3>
+            <div id="billContent" class="mt-3"></div>
+            <button class="btn btn-primary mt-3" data-bs-dismiss="modal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Bundle JS (must come before your script so modals work) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery (needed for your $(document).ready) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function () {
+    let currentStep = 1;
+
+    function showStep(step) {
+        $(".wizard-step").removeClass("active");
+        $("#step" + step).addClass("active");
+    }
+
+    // Theme selection
+    $(".theme-card").click(function () {
+        $(".theme-card").removeClass("selected");
+        $(this).addClass("selected");
+    });
+
+    // Step navigation
+    $("#next1").click(function () { showStep(2); });
+    $("#back2").click(function () { showStep(1); });
+    $("#next2").click(function () { showStep(3); });
+    $("#back3").click(function () { showStep(2); });
+});
+
+// Dropdown data
+const data = {
+    books: {
+        "Fiction": ["Novel", "Short Story", "Drama"],
+        "Non-fiction": ["Biography", "Self-help", "Science"]
+    },
+    electronics: {
+        "Computers": ["Laptops", "Desktops", "Tablets"],
+        "Phones": ["Smartphones", "Feature Phones"],
+        "Accessories": ["Chargers", "Headphones"]
+    },
+    clothing: {
+        "Men": ["Shirts", "Pants", "Jackets"],
+        "Women": ["Dresses", "Tops", "Skirts"]
+    }
+};
+
+const productType = document.getElementById("productType");
+const category = document.getElementById("category");
+const subCategory = document.getElementById("subCategory");
+
+// Product type change
+productType.addEventListener("change", function () {
+    category.innerHTML = '<option value="">Select category</option>';
+    subCategory.innerHTML = '<option value="">Select sub-category</option>';
+    category.disabled = true;
+    subCategory.disabled = true;
+
+    const selectedType = this.value;
+    if (selectedType && data[selectedType]) {
+        category.disabled = false;
+        Object.keys(data[selectedType]).forEach(cat => {
+            let option = document.createElement("option");
+            option.value = cat;
+            option.textContent = cat;
+            category.appendChild(option);
+        });
+    }
+});
+
+// Category change
+category.addEventListener("change", function () {
+    subCategory.innerHTML = '<option value="">Select sub-category</option>';
+    subCategory.disabled = true;
+
+    const selectedType = productType.value;
+    const selectedCat = this.value;
+
+    if (selectedType && selectedCat && data[selectedType][selectedCat]) {
+        subCategory.disabled = false;
+        data[selectedType][selectedCat].forEach(sub => {
+            let option = document.createElement("option");
+            option.value = sub;
+            option.textContent = sub;
+            subCategory.appendChild(option);
+        });
+    }
+});
+
+// Auto-fill
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("productName").value = "Anatomy Book";
+    document.getElementById("productDesc").value = "A comprehensive anatomy reference book for medical students.";
+    document.getElementById("skuCode").value = "PROD0001";
+});
+
+// Finish button
+document.getElementById("finishBtn").addEventListener("click", function () {
+    const name = document.getElementById("productName").value;
+    const desc = document.getElementById("productDesc").value;
+    const sku = document.getElementById("skuCode").value;
+    const netPrice = parseFloat(document.getElementById("netPrice").value || 0);
+    const listPrice = parseFloat(document.getElementById("listPrice").value || 0);
+    const discount = parseFloat(document.getElementById("discount").value || 0);
+    const gstRate = parseFloat(document.getElementById("gstRate").value || 0);
+    const shipping = parseFloat(document.getElementById("shipping").value || 0);
+
+    const discountAmount = (listPrice * discount) / 100;
+    const priceAfterDiscount = listPrice - discountAmount;
+    const gstAmount = (priceAfterDiscount * gstRate) / 100;
+    const total = priceAfterDiscount + gstAmount + shipping;
+
+    const billHTML = `
+        <p><strong>Product:</strong> ${name}</p>
+        <p><strong>Description:</strong> ${desc}</p>
+        <p><strong>SKU:</strong> ${sku}</p>
+        <p><strong>Net Price:</strong> ₹${netPrice.toFixed(2)}</p>
+        <p><strong>List Price:</strong> ₹${listPrice.toFixed(2)}</p>
+        <p><strong>Discount:</strong> ${discount}% (₹${discountAmount.toFixed(2)})</p>
+        <p><strong>GST:</strong> ${gstRate}% (₹${gstAmount.toFixed(2)})</p>
+        <p><strong>Shipping:</strong> ₹${shipping.toFixed(2)}</p>
+        <hr>
+        <h4>Total: ₹${total.toFixed(2)}</h4>
+    `;
+
+    document.getElementById("billContent").innerHTML = billHTML;
+
+    const modal = new bootstrap.Modal(document.getElementById("orderModal"));
+    modal.show();
+});
+</script>
+
+
+
+</body>
+</html>
